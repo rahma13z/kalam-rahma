@@ -179,3 +179,81 @@ button:disabled { cursor: not-allowed; opacity: .48; }
   .brand small { display: none; }.hero h1 { font-size: 32px; }.stats-grid { gap: 8px; }.stat-card { padding: 12px 9px; gap: 8px; }.stat-icon { width: 35px; height: 35px; font-size: 17px; }.stat-card strong { font-size: 18px; }.stat-card span { font-size: 8px; }.feature-card { align-items: flex-start; }.feature-arrow { display: none; }.vocab-grid { gap: 7px; }.vocab-face { padding: 9px; }.vocab-arabic { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Animasi karakter BT21: dipakai pada hero, kartu, progres, dan popup reaksi. */
+.hero-mascot { cursor: pointer; transform-origin: 50% 90%; }
+.hero-mascot:hover { filter: drop-shadow(0 12px 12px rgba(115,82,170,.18)); }
+.hero-mascot:active { transform: scale(.92); }
+.hero-mascot img { animation: characterSway 4.8s ease-in-out infinite; transform-origin: 50% 90%; }
+.hero-mascot:nth-child(2n) .mascot img { animation-delay: -.8s; }
+.heading-mascot img, .daily-character img, .side-mascot img { animation: characterFloat 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+.progress-runner img { animation: runnerHop .8s ease-in-out infinite alternate; }
+@keyframes characterSway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg) translateY(-3px); } }
+@keyframes characterFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+@keyframes runnerHop { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-5px) rotate(4deg); } }
+
+/* Popup reaksi dengan maskot besar dan animasi berbeda untuk benar/salah/naik level. */
+.reaction-layer { padding: 20px; background: rgba(43,31,67,.30); backdrop-filter: blur(7px); }
+.reaction-card { isolation: isolate; overflow: hidden; width: min(490px,95vw); min-height: 205px; gap: 16px; padding: 25px 25px 23px 18px; border: 2px solid rgba(255,255,255,.9); border-radius: 28px; background: linear-gradient(135deg,#fff 0%,#f8f4ff 58%,#fff0f8 100%); box-shadow: 0 24px 80px rgba(48,32,83,.26); transform: translateY(22px) scale(.88) rotate(-2deg); }
+.reaction-card::before { content: ""; position: absolute; z-index: -1; width: 190px; height: 190px; left: -65px; top: -75px; border-radius: 50%; background: radial-gradient(circle,#dcd0ff 0%,rgba(220,208,255,0) 72%); }
+.reaction-card::after { content: ""; position: absolute; z-index: -1; width: 160px; height: 160px; right: -65px; bottom: -85px; border-radius: 50%; background: radial-gradient(circle,#ffd7eb 0%,rgba(255,215,235,0) 72%); }
+.reaction-layer.show .reaction-card { animation: reactionCardIn .48s cubic-bezier(.16,1.25,.3,1) both; }
+@keyframes reactionCardIn { 0% { transform: translateY(28px) scale(.82) rotate(-4deg); opacity: 0; } 70% { transform: translateY(-5px) scale(1.025) rotate(1deg); opacity: 1; } 100% { transform: translateY(0) scale(1) rotate(0); opacity: 1; } }
+.reaction-character-wrap { position: relative; z-index: 1; display: flex; flex: 0 0 132px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.reaction-character { width: 125px; height: 128px; flex: 0 0 128px; filter: drop-shadow(0 9px 9px rgba(65,45,95,.14)); }
+.reaction-character img { object-fit: contain; }
+.reaction-name { max-width: 135px; color: #9486ac; font-size: 8px; font-weight: 1000; letter-spacing: .5px; text-align: center; text-transform: uppercase; }
+.reaction-copy { position: relative; z-index: 1; display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: flex-start; justify-content: center; padding: 4px 4px 4px 0; }
+.reaction-tag { display: inline-flex; align-items: center; margin-bottom: 9px; padding: 6px 10px; border-radius: 99px; color: #7451bd; background: #eee7ff; font-size: 8px; font-weight: 1000; letter-spacing: .9px; }
+.reaction-card b { color: #3f3458; font-size: 19px; line-height: 1.2; }
+.reaction-card p { margin: 7px 0 0; color: #80758f; font-size: 11px; line-height: 1.65; }
+.reaction-sparkle { margin-top: 8px; color: #e6a2c8; font-size: 15px; letter-spacing: 4px; }
+.reaction-deco { position: absolute; z-index: 0; color: #c2aaf7; pointer-events: none; animation: decoDrift 2.4s ease-in-out infinite alternate; }
+.deco-one { top: 17px; left: 47%; font-size: 25px; }
+.deco-two { right: 28px; bottom: 18px; color: #f2a7ce; font-size: 26px; animation-delay: -.8s; }
+@keyframes decoDrift { from { transform: translateY(0) rotate(-10deg) scale(.9); } to { transform: translateY(-8px) rotate(14deg) scale(1.12); } }
+.reaction-character.dancing img { animation: mascotDance .48s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+.reaction-character.comfort img { animation: mascotComfort .7s ease-in-out infinite; transform-origin: 50% 90%; }
+.reaction-character.pop-in img { animation: mascotPop .55s cubic-bezier(.2,1.4,.4,1) both; transform-origin: 50% 90%; }
+@keyframes mascotComfort { 0%,100% { transform: rotate(-4deg) translateY(0); } 25% { transform: rotate(4deg) translateY(-3px); } 50% { transform: rotate(-2deg) translateY(0); } 75% { transform: rotate(2deg) translateY(-2px); } }
+@keyframes mascotPop { 0% { transform: scale(.45) rotate(-16deg); opacity: .3; } 75% { transform: scale(1.12) rotate(6deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+.reaction-layer[data-reaction="correct"] .reaction-tag, .reaction-layer[data-reaction="level"] .reaction-tag, .reaction-layer[data-reaction="theme"] .reaction-tag { color: #24865d; background: #e6f8ef; }
+.reaction-layer[data-reaction="wrong"] .reaction-tag { color: #bd4e70; background: #fff0f4; }
+.reaction-layer[data-reaction="rest"] .reaction-tag, .reaction-layer[data-reaction="calm"] .reaction-tag { color: #3978b5; background: #eaf4ff; }
+.reaction-layer[data-reaction="correct"] .reaction-card { background: linear-gradient(135deg,#fff 0%,#effcf5 100%); }
+.reaction-layer[data-reaction="wrong"] .reaction-card { background: linear-gradient(135deg,#fff 0%,#fff0f5 100%); }
+.reaction-layer[data-reaction="level"] .reaction-card { background: linear-gradient(135deg,#fff 0%,#f2edff 55%,#fff5db 100%); }
+.reaction-layer[data-reaction="rest"] .reaction-card { background: linear-gradient(135deg,#fff 0%,#edf6ff 100%); }
+.reaction-card > button { z-index: 3; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.78); font-size: 22px; }
+.confetti-piece { filter: drop-shadow(0 2px 2px rgba(75,50,110,.1)); }
+
+@media (max-width: 520px) {
+  .reaction-card { width: min(370px,94vw); min-height: 170px; gap: 9px; padding: 20px 17px 18px 10px; border-radius: 23px; }
+  .reaction-character-wrap { flex-basis: 98px; }
+  .reaction-character { width: 95px; height: 104px; flex-basis: 104px; }
+  .reaction-name { max-width: 100px; font-size: 7px; }
+  .reaction-card b { font-size: 16px; }
+  .reaction-card p { font-size: 10px; }
+  .reaction-tag { margin-bottom: 7px; padding: 5px 8px; font-size: 7px; }
+  .reaction-sparkle { margin-top: 5px; font-size: 12px; }
+}
+
+/* Hasil evaluasi menjadi popup utama dengan backdrop dan konfeti di sekelilingnya. */
+.result-panel[hidden] { display: none !important; }
+.result-panel:not([hidden]) { position: fixed; z-index: 70; top: 50%; left: 50%; width: min(640px,92vw); max-height: 88vh; overflow: auto; margin: 0; padding: 28px 24px; border: 2px solid rgba(255,255,255,.95); border-radius: 28px; box-shadow: 0 0 0 100vmax rgba(43,31,67,.30), 0 24px 80px rgba(43,31,67,.28); transform: translate(-50%,-50%); animation: resultPopupIn .5s cubic-bezier(.16,1.2,.3,1) both; }
+@keyframes resultPopupIn { 0% { opacity: 0; transform: translate(-50%,-45%) scale(.82); } 70% { opacity: 1; transform: translate(-50%,-52%) scale(1.025); } 100% { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
+.result-panel .result-character { width: 125px; height: 130px; }
+.result-panel .result-score { font-size: clamp(42px,9vw,58px); }
+.result-panel .result-badge { border: 1px solid #eee5ff; box-shadow: 0 5px 16px rgba(80,60,120,.07); }
+.confetti-layer { z-index: 75; }
+.reaction-layer { z-index: 85; }
+@media (max-width: 520px) {
+  .result-panel:not([hidden]) { width: 94vw; max-height: 84vh; padding: 23px 15px; border-radius: 23px; }
+  .result-panel .result-character { width: 100px; height: 108px; }
+  .result-panel .result-stars { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-mascot img, .heading-mascot img, .daily-character img, .side-mascot img, .progress-runner img,
+  .reaction-layer.show .reaction-card, .reaction-character.dancing img, .reaction-character.comfort img,
+  .reaction-character.pop-in img, .result-panel:not([hidden]) { animation: none !important; }
+}

@@ -31,7 +31,7 @@ Website pembelajaran Bahasa Arab untuk siswa SMA/MA kelas XII. Dibangun dengan H
 
 ## Maskot
 
-Simpan delapan PNG transparan dengan nama dan lokasi persis seperti struktur di atas. Jika file gambar belum tersedia atau gagal dimuat, aplikasi menampilkan emoji fallback secara otomatis.
+Delapan PNG transparan (`van.png`, `tata.png`, `cooky.png`, `chimmy.png`, `koya.png`, `rj.png`, `mang.png`, dan `shooky.png`) sudah disertakan di `assets/characters/`, dipotong dari gambar karakter yang diberikan. Jika salah satu gambar gagal dimuat, aplikasi menampilkan emoji fallback secara otomatis. Karakter bergerak di hero dan area progres, serta muncul dengan animasi khusus pada popup jawaban benar/salah, tema selesai, dan level terbuka. Ketuk karakter di hero untuk melihat sapaan khusus; KOYA memberi pengingat istirahat, RJ memberi pesan tenang, dan VAN menyambut siswa.
 
 ## Menjalankan secara lokal
 

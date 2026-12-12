@@ -1,11 +1,4 @@
-Tempatkan file PNG transparan maskot di folder ini dengan nama persis:
-van.png
-tata.png
-cooky.png
-chimmy.png
-koya.png
-rj.png
-mang.png
-shooky.png
+Delapan maskot PNG transparan sudah disertakan di folder ini:
+van.png, tata.png, cooky.png, chimmy.png, koya.png, rj.png, mang.png, shooky.png.
 
-Jika file tidak tersedia atau gagal dimuat, aplikasi menggunakan emoji fallback.
+Aplikasi akan menampilkan emoji fallback secara otomatis jika file gambar gagal dimuat.

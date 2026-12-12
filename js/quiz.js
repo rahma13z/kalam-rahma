@@ -272,10 +272,9 @@
     if (char) window.KalamApp?.mountMascot(char, passed ? 'mang' : 'shooky', 'Maskot hasil evaluasi', 'dancing');
     $('result-retry').addEventListener('click', () => start(activeLevel));
     $('result-back').addEventListener('click', () => { $('result-panel').hidden = true; $('quiz-panel').hidden = true; onChange(); $('level-grid').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-    if (passed) {
-      window.KalamApp?.react('level');
-      window.KalamApp?.confetti();
-    }
+    // Hasil tampil sebagai popup; maskot menari dan konfeti turun untuk semua hasil.
+    window.KalamApp?.react(passed ? 'level' : 'wrong');
+    window.KalamApp?.confetti();
     window.KalamApp?.toast(passed ? 'Lencana baru berhasil diraih!' : 'Tetap semangat. Coba sekali lagi!', passed ? '🏅' : '💜');
     onChange();
   }

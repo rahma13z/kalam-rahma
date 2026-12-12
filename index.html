@@ -147,14 +147,21 @@
         <div id="quiz-stage"></div>
         <div class="quiz-actions"><button class="btn btn-outline" id="quiz-exit">Keluar</button><button class="btn btn-primary" id="quiz-submit" disabled>Periksa jawaban →</button></div>
       </div>
-      <div class="result-panel panel" id="result-panel" hidden></div>
+      <div class="result-panel panel" id="result-panel" hidden role="dialog" aria-modal="true" aria-label="Hasil evaluasi"></div>
     </section>
   </main>
 
   <footer class="site-footer"><div class="footer-brand"><span class="brand-mark">ك</span><b>KALAMUNA</b></div><p>Belajar bahasa Arab dengan hati gembira. <span>صَدِيقُكَ فِي التَّعَلُّمِ ♡</span></p><small>Media pembelajaran Maharah Kalam dan Istima' • Kelas XII</small></footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-icon">✨</span><span id="toast-message"></span></div>
-  <div class="reaction-layer" id="reaction-layer" aria-live="polite"><div class="reaction-card" id="reaction-card"><div class="reaction-character" id="reaction-character"></div><div><b id="reaction-title">Hebat!</b><p id="reaction-text"></p></div><button id="reaction-close" aria-label="Tutup">×</button></div></div>
+  <div class="reaction-layer" id="reaction-layer" aria-live="polite" aria-atomic="true">
+    <div class="reaction-card" id="reaction-card">
+      <span class="reaction-deco deco-one" aria-hidden="true">✦</span><span class="reaction-deco deco-two" aria-hidden="true">♡</span>
+      <div class="reaction-character-wrap"><div class="reaction-character" id="reaction-character"></div><span class="reaction-name" id="reaction-name">CHIMMY</span></div>
+      <div class="reaction-copy"><span class="reaction-tag" id="reaction-tag">LET’S GO!</span><b id="reaction-title">Hebat!</b><p id="reaction-text"></p><span class="reaction-sparkle" aria-hidden="true">✧ ✦ ♡</span></div>
+      <button id="reaction-close" aria-label="Tutup">×</button>
+    </div>
+  </div>
   <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
 
   <script src="data/mufradat.js"></script>

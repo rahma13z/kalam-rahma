@@ -64,7 +64,12 @@
       node.dataset.character = name;
       mountMascot(node, name, `${characters[name].label} — ${characters[name].role}`);
       stage.appendChild(node);
-      node.addEventListener('click', () => { node.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18) rotate(8deg)' }, { transform: 'scale(1)' }], { duration: 420 }); react('happy'); });
+      node.addEventListener('click', () => {
+        node.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18) rotate(8deg)' }, { transform: 'scale(1)' }], { duration: 420 });
+        // Tiap karakter punya sapaan/reaksi khusus saat disentuh siswa.
+        const reactionByCharacter = { chimmy: 'guide', tata: 'cheer', cooky: 'happy', koya: 'rest', rj: 'calm', mang: 'challenge', shooky: 'encourage', van: 'welcome' };
+        react(reactionByCharacter[name] || 'happy');
+      });
     });
     mountMascot($('daily-character'), 'shooky', 'Shooky penyemangat');
     mountMascot($('progress-runner'), 'cooky', 'Cooky penunjuk progres');
@@ -86,20 +91,37 @@
 
   function react(type) {
     const reactions = {
-      correct: { name: 'tata', title: 'Jawaban benar!', text: 'Hebat! Terus pertahankan semangat belajarmu.' },
-      wrong: { name: 'shooky', title: 'Jangan menyerah!', text: 'Tidak apa-apa. Coba lagi dan pelajari jawabannya, ya.' },
-      happy: { name: 'cooky', title: 'Yay, semangat!', text: 'Maskotmu ikut senang menemani belajarmu.' },
-      theme: { name: 'chimmy', title: 'Tema selesai!', text: 'Hebat! Kamu sudah menuntaskan tema ini. Lanjutkan petualanganmu!' },
-      level: { name: 'mang', title: 'Level terbuka!', text: 'Kamu berhasil melewati tantangan. Siap ke tahap berikutnya?' }
+      correct: { name: 'tata', tag: 'YEAH! ✨', title: 'Jawaban benar!', text: 'Hebat! TATA ikut merayakan keberhasilanmu. Pertahankan semangat belajarmu!' },
+      wrong: { name: 'shooky', tag: 'YOU CAN DO IT!', title: 'Jangan menyerah!', text: 'Tidak apa-apa jika belum tepat. SHOOKY menyemangatimu untuk mencoba sekali lagi.' },
+      happy: { name: 'cooky', tag: 'LET’S GO!', title: 'Yay, semangat!', text: 'COOKY ikut senang menemani petualangan belajarmu. Terus bergerak maju!' },
+      theme: { name: 'chimmy', tag: 'MISSION CLEAR!', title: 'Tema selesai!', text: 'CHIMMY bangga padamu! Satu tema berhasil kamu tuntaskan. Lanjutkan petualanganmu!' },
+      level: { name: 'mang', tag: 'LEVEL UP!', title: 'Level berhasil dibuka!', text: 'MANG merayakan pencapaianmu! Kamu berhasil melewati tantangan dan membuka level berikutnya.' },
+      rest: { name: 'koya', tag: 'TAKE A BREAK', title: 'Saatnya istirahat sejenak', text: 'KOYA mengingatkanmu untuk meregangkan badan, minum air, dan mengistirahatkan mata.' },
+      calm: { name: 'rj', tag: 'YOU ARE DOING GREAT', title: 'Tarik napas, tetap tenang', text: 'RJ mengingatkanmu untuk belajar dengan santai. Tidak perlu terburu-buru, nikmati prosesnya.' },
+      welcome: { name: 'van', tag: 'WELCOME, FRIEND!', title: 'Selamat datang kembali!', text: 'VAN siap menemanimu menjaga semangat dan menyelesaikan perjalanan bahasa Arabmu.' },
+      cheer: { name: 'tata', tag: 'SEND LOVE! ❤️', title: 'Semangat belajar!', text: 'TATA mengirimkan energi positif untukmu. Setiap kata baru adalah satu langkah menuju kefasihan.' },
+      guide: { name: 'chimmy', tag: 'FOLLOW ME! 🐾', title: 'CHIMMY siap memandu!', text: 'Ikuti petunjuk, dengarkan contoh, lalu berani berbicara. Kita belajar bersama!' },
+      challenge: { name: 'mang', tag: 'READY FOR A CHALLENGE?', title: 'Ayo tantang dirimu!', text: 'MANG mengajakmu mencoba latihan baru. Berani mencoba adalah awal dari keberhasilan.' },
+      encourage: { name: 'shooky', tag: 'KEEP TRYING! 🍪', title: 'Kamu pasti bisa!', text: 'SHOOKY mengingatkanmu bahwa salah bukan akhir. Tarik napas dan coba lagi dengan percaya diri.' }
     };
     const item = reactions[type] || reactions.happy;
-    mountMascot($('reaction-character'), item.name, characters[item.name].label);
+    const character = $('reaction-character');
+    character.classList.remove('dancing', 'comfort', 'pop-in');
+    const animationClass = type === 'wrong' ? 'comfort' : (type === 'level' || type === 'theme' || type === 'correct') ? 'dancing' : 'pop-in';
+    mountMascot(character, item.name, characters[item.name].label, animationClass);
     $('reaction-title').textContent = item.title;
     $('reaction-text').textContent = item.text;
-    $('reaction-layer').classList.add('show');
+    $('reaction-name').textContent = `${characters[item.name].label} · ${characters[item.name].role}`;
+    $('reaction-tag').textContent = item.tag;
+    const layer = $('reaction-layer');
+    layer.dataset.reaction = type;
+    layer.classList.remove('show');
+    // Paksa browser mengulang animasi saat popup muncul berurutan.
+    void layer.offsetWidth;
+    layer.classList.add('show');
     window.clearTimeout(reactionTimer);
-    reactionTimer = window.setTimeout(() => $('reaction-layer').classList.remove('show'), 2600);
-    if (type === 'correct' || type === 'happy' || type === 'theme' || type === 'level') playTone('good');
+    reactionTimer = window.setTimeout(() => layer.classList.remove('show'), 2900);
+    if (['correct', 'happy', 'theme', 'level', 'rest', 'calm', 'welcome', 'cheer', 'guide', 'challenge', 'encourage'].includes(type)) playTone('good');
     else if (type === 'wrong') playTone('bad');
   }
 
