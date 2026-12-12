@@ -1,113 +1,54 @@
-# Maharah Kalam
+# KALAMUNA — Maharah Kalam & Istima'
 
-Platform pembelajaran mandiri untuk meningkatkan keterampilan berbicara bahasa Arab. Proyek ini menggunakan Next.js App Router, TypeScript, Tailwind CSS, dan LocalStorage. Versi ini **tidak menggunakan database, backend, login, atau akun pengguna**.
+Website pembelajaran Bahasa Arab untuk siswa SMA/MA kelas XII. Dibangun dengan HTML, CSS, dan JavaScript murni; tanpa backend, framework, package manager, atau build step.
 
-## Fitur
+## Struktur
 
-- Dashboard pembelajaran siswa.
-- Materi tematik dengan tujuan pembelajaran, kosakata, dialog, dan tugas berbicara.
-- Hiwar dengan pembaca suara bawaan browser.
-- Mufradat dengan pencarian dan filter tema.
-- Kuis pilihan ganda dengan umpan balik dan skor.
-- Speaking practice menggunakan MediaRecorder API.
-- Progres materi dan riwayat kuis menggunakan LocalStorage.
-- Layout responsif untuk desktop, tablet, dan ponsel.
-
-## Teknologi
-
-- Next.js 15 dan React 19
-- TypeScript
-- Tailwind CSS 3
-- Lucide React
-- Browser Speech Synthesis API
-- MediaRecorder API
-- LocalStorage
-
-## Persyaratan
-
-- Node.js 20.9 atau lebih baru.
-- npm.
-
-## Menjalankan di komputer lokal
-
-1. Ekstrak folder proyek.
-2. Buka terminal pada folder `maharah-kalam`.
-3. Instal dependensi:
-
-   ```bash
-   npm install
-   ```
-
-4. Jalankan server pengembangan:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Buka `http://localhost:3000`.
-
-## Memeriksa build produksi
-
-```bash
-npm run build
-npm run start
+```text
+.
+├── index.html
+├── vercel.json
+├── css/
+│   └── style.css
+├── js/
+│   ├── app.js
+│   ├── speech.js
+│   └── quiz.js
+├── data/
+│   ├── mufradat.js
+│   └── soal.js
+└── assets/
+    └── characters/
+        ├── van.png
+        ├── tata.png
+        ├── cooky.png
+        ├── chimmy.png
+        ├── koya.png
+        ├── rj.png
+        ├── mang.png
+        └── shooky.png
 ```
 
-## Deployment ke Vercel
+## Maskot
 
-1. Buat repository baru di GitHub.
-2. Upload seluruh isi folder proyek ke repository tersebut.
-3. Masuk ke Vercel dan pilih **Add New Project**.
-4. Impor repository GitHub `maharah-kalam`.
-5. Biarkan Vercel mendeteksi framework Next.js secara otomatis.
-6. Gunakan perintah build default `npm run build`.
-7. Klik **Deploy**.
+Simpan delapan PNG transparan dengan nama dan lokasi persis seperti struktur di atas. Jika file gambar belum tersedia atau gagal dimuat, aplikasi menampilkan emoji fallback secara otomatis.
 
-Tidak ada environment variable yang perlu diatur untuk versi ini.
+## Menjalankan secara lokal
 
-## Mengubah materi
+Buka `index.html` di browser untuk mencoba fitur dasar. Untuk menguji mikrofon, jalankan melalui server lokal seperti Live Server di VS Code atau `python -m http.server 8000`, lalu buka `http://localhost:8000`.
 
-Materi disimpan pada `lib/data.ts`:
+## Deploy ke Vercel sebagai situs statis
 
-- `lessons`: daftar tema, tujuan, kosakata, dialog, dan prompt speaking.
-- `quizQuestions`: pertanyaan, opsi, jawaban, dan penjelasan kuis.
-- `learningTips`: tips belajar pada dashboard.
+1. Unggah seluruh isi folder ini ke root repositori GitHub.
+2. Jika mengganti proyek Next.js lama, hapus file/folder Next.js lama seperti `package.json`, `package-lock.json`, `.npmrc`, `next.config.*`, `next-env.d.ts`, `tsconfig.json`, `app/`, `pages/`, `src/`, `.next/`, dan `node_modules/` bila ada.
+3. Impor repositori di Vercel.
+4. Pilih **Framework Preset: Other**.
+5. Kosongkan **Build Command** dan **Install Command**; isi **Output Directory** dengan `.`.
+6. Deploy. Setiap push ke branch yang terhubung akan memicu deployment statis baru.
 
-Tambahkan materi baru dengan mengikuti bentuk objek `Lesson` pada `lib/types.ts`. Pastikan nilai `id` unik karena aplikasi menggunakan nilai tersebut pada URL dan LocalStorage.
+## Catatan browser
 
-## Mengubah tampilan
-
-- `app/globals.css`: warna, tipografi, layout, dan responsive breakpoints.
-- `components/app-shell.tsx`: navigasi utama dan sidebar.
-- `app/page.tsx`: dashboard.
-- Folder `app/`: halaman fitur.
-
-## Penyimpanan data dan privasi
-
-- Materi dan soal kuis berasal dari source code lokal.
-- Progres dan riwayat kuis disimpan pada LocalStorage browser dengan key `maharah-kalam-progress-v1`.
-- Data LocalStorage tidak tersinkronisasi antarperangkat dan dapat hilang jika pengguna menghapus data situs/browser.
-- Rekaman suara diproses di browser. Pengguna dapat memutar dan mengunduh rekaman, tetapi aplikasi tidak mengunggah rekaman ke server.
-- Tidak ada akun siswa, login, atau dashboard pengajar pada versi ini.
-
-## Catatan audio
-
-Tombol pelafalan menggunakan Speech Synthesis API. Ketersediaan suara Arab bergantung pada browser, sistem operasi, dan voice yang terpasang. Untuk kualitas pembelajaran yang konsisten, ganti atau lengkapi fitur ini dengan file audio penutur asli yang disimpan di `public/audio`.
-
-Fitur perekaman membutuhkan izin mikrofon. Browser umumnya mensyaratkan HTTPS atau `localhost` untuk akses mikrofon.
-
-## Batasan versi
-
-Proyek ini merupakan aplikasi frontend interaktif dengan penyimpanan sisi klien, bukan fullstack dengan backend. Jika nanti dibutuhkan akun, sinkronisasi progres lintas perangkat, penyimpanan rekaman di server, atau dashboard guru, tambahkan backend dan database pada fase berikutnya.
-
-
-## Palet warna Maharah Kalam
-
-Identitas visual menggunakan empat warna utama:
-
-- Primary Blue: `#619DC6`
-- Soft Blue: `#A6C8E2`
-- Warm Cream: `#F4F0E2`
-- Peach Accent: `#F4BAA3`
-
-Warna pendukung untuk teks dan garis menggunakan biru tua serta netral hangat agar kontras tetap nyaman dibaca. Pengaturan utama berada di `app/globals.css` dan `tailwind.config.ts`.
+- Web Speech API bergantung pada ketersediaan suara Arab `ar-SA` pada browser/perangkat. Jika tidak tersedia, aplikasi memberi peringatan dan mencoba suara bawaan browser.
+- MediaRecorder dan akses mikrofon memerlukan secure context (HTTPS atau localhost). Vercel menyediakan HTTPS otomatis.
+- SpeechRecognition bersifat opsional dan hanya tersedia pada browser tertentu. Jika tidak tersedia, siswa tetap dapat mendengarkan contoh dan membandingkan rekaman secara manual.
+- Progres, level, dan skor disimpan di `localStorage` pada browser/perangkat yang digunakan.

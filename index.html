@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8b5cf6">
+  <meta name="description" content="Media pembelajaran interaktif Maharah Kalam dan Istima Bahasa Arab untuk kelas XII.">
+  <title>Kalamuna — Maharah Kalam & Istima</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="floaties" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span><span>✦</span><span>♡</span><span>·</span><span>✧</span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" data-page-link="home" aria-label="Kalamuna beranda">
+      <span class="brand-mark">ك</span><span><b>KALAMUNA</b><small>Belajar Arab, jadi lebih seru!</small></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+      <button class="nav-link active" data-page="home">Beranda</button>
+      <button class="nav-link" data-page="mufradat">Mufradat</button>
+      <button class="nav-link" data-page="istima">Istima'</button>
+      <button class="nav-link" data-page="kalam">Kalam</button>
+      <button class="nav-link" data-page="evaluasi">Evaluasi</button>
+    </nav>
+    <button class="sound-toggle" id="sound-toggle" title="Aktif/nonaktifkan efek suara" aria-label="Matikan efek suara">♫ <span id="sound-label">Suara aktif</span></button>
+  </header>
+
+  <main class="app-shell">
+    <!-- BERANDA -->
+    <section class="page active" id="page-home" aria-labelledby="home-title">
+      <div class="hero panel">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> RUANG BELAJAR BAHASA ARAB KELAS XII</span>
+          <h1 id="home-title">Ayo, lancarkan <span>bahasa Arabmu!</span></h1>
+          <p>Asah kemampuan menyimak <i>(istima')</i> dan berbicara <i>(kalam)</i> lewat kosakata, latihan seru, dan tantangan bersama teman-teman maskot.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="mufradat">Mulai belajar <span>→</span></button>
+            <button class="btn btn-soft" data-go="istima">Coba latihan istima'</button>
+          </div>
+          <div class="hero-note"><span class="note-icon">✦</span> Sedikit demi sedikit, lama-lama jadi fasih!</div>
+        </div>
+        <div class="hero-art" aria-label="Maskot pembelajaran">
+          <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+          <div class="mascot-stage" id="hero-mascots"></div>
+          <div class="hero-sticker">يَلَّا نَتَعَلَّمُ!<small>Yuk belajar!</small></div>
+        </div>
+      </div>
+
+      <div class="welcome-row">
+        <div><span class="section-kicker">DASHBOARD BELAJARMU</span><h2>Hai, pejuang bahasa Arab! <span class="wave">👋</span></h2><p class="muted">Teruskan petualangan belajarmu hari ini.</p></div>
+        <div class="date-chip" id="today-label">Hari ini</div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card stat-purple"><div class="stat-icon">📚</div><div><strong id="stat-words">0/80</strong><span>Kosakata dipelajari</span></div><div class="stat-mini">✦</div></article>
+        <article class="stat-card stat-blue"><div class="stat-icon">🎧</div><div><strong id="stat-listen">0</strong><span>Latihan istima'</span></div><div class="stat-mini">♫</div></article>
+        <article class="stat-card stat-pink"><div class="stat-icon">🎙️</div><div><strong id="stat-record">0</strong><span>Rekaman kalam</span></div><div class="stat-mini">♡</div></article>
+        <article class="stat-card stat-yellow"><div class="stat-icon">🏅</div><div><strong id="stat-badges">0/3</strong><span>Lencana evaluasi</span></div><div class="stat-mini">✧</div></article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="panel progress-panel">
+          <div class="panel-heading"><div><span class="section-kicker">PERJALANANMU</span><h3>Progres belajar</h3></div><span class="progress-emoji">🚀</span></div>
+          <div class="progress-numbers"><strong id="progress-percent">0%</strong><span id="progress-caption">Ayo mulai langkah pertamamu!</span></div>
+          <div class="progress-track"><div class="progress-fill" id="overall-progress"></div><span class="progress-runner" id="progress-runner" aria-label="Maskot penunjuk progres"></span></div>
+          <div class="progress-bottom"><span><i class="dot dot-purple"></i> Tema selesai</span><b id="theme-progress">0 dari 8 tema</b></div>
+          <button class="text-button" data-go="mufradat">Lanjutkan belajar <span>→</span></button>
+        </article>
+        <article class="panel daily-panel">
+          <div class="daily-character" id="daily-character"></div>
+          <div><span class="section-kicker">PESAN HARI INI</span><h3>لَا تَيْأَسْ!</h3><p>Jangan menyerah! Kesalahan adalah bagian dari proses belajar.</p><span class="daily-sign">— Shooky & teman-teman ♡</span></div>
+        </article>
+      </div>
+
+      <div class="section-heading"><div><span class="section-kicker">PILIH PETUALANGANMU</span><h2>Mulai dari mana hari ini?</h2></div></div>
+      <div class="feature-grid">
+        <button class="feature-card feature-vocab" data-go="mufradat"><span class="feature-art">📖</span><span class="feature-text"><b>Belajar Mufradat</b><small>Kenali 80 kosakata dalam 8 tema.</small></span><span class="feature-arrow">↗</span></button>
+        <button class="feature-card feature-listen" data-go="istima"><span class="feature-art">🎧</span><span class="feature-text"><b>Latihan Istima'</b><small>Dengarkan, pahami, lalu pilih jawaban.</small></span><span class="feature-arrow">↗</span></button>
+        <button class="feature-card feature-speak" data-go="kalam"><span class="feature-art">🎙️</span><span class="feature-text"><b>Praktik Kalam</b><small>Latih pengucapan dan rekam suaramu.</small></span><span class="feature-arrow">↗</span></button>
+        <button class="feature-card feature-test" data-go="evaluasi"><span class="feature-art">🏆</span><span class="feature-text"><b>Tantangan Akhir</b><small>Uji kemampuan dan raih lencana.</small></span><span class="feature-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <!-- MUFRADAT -->
+    <section class="page" id="page-mufradat" aria-labelledby="mufradat-title">
+      <div class="page-heading"><div><span class="section-kicker">KAYA KOSAKATA, MAKIN PERCAYA DIRI</span><h1 id="mufradat-title">Jelajahi <span>mufradat</span></h1><p>Pelajari kosakata tematik lengkap dengan harakat, transliterasi, arti, dan contoh kalimat.</p></div><div class="heading-mascot" id="vocab-mascot"></div></div>
+      <div class="toolbar panel">
+        <label class="search-box"><span>⌕</span><input id="vocab-search" type="search" placeholder="Cari kata Arab atau artinya..." autocomplete="off"></label>
+        <label class="select-wrap"><span>Tema</span><select id="theme-filter"><option value="all">Semua tema</option></select></label>
+      </div>
+      <div class="theme-chips" id="theme-chips"></div>
+      <div class="vocab-meta"><span id="vocab-count">80 kosakata</span><span>Ketuk kartu untuk membalik ✨</span></div>
+      <div class="vocab-grid" id="vocab-grid"></div>
+      <div class="complete-theme panel" id="complete-theme-panel"><div><b>Sudah menguasai tema ini?</b><small>Tandai selesai setelah kamu mempelajari kosakata pada tema yang dipilih.</small></div><button class="btn btn-primary" id="complete-theme">Tandai tema selesai ✓</button></div>
+    </section>
+
+    <!-- ISTIMA -->
+    <section class="page" id="page-istima" aria-labelledby="istima-title">
+      <div class="page-heading"><div><span class="section-kicker">LISTEN • UNDERSTAND • ANSWER</span><h1 id="istima-title">Petualangan <span>istima'</span></h1><p>Asah kemampuan menyimak dengan mendengarkan kosakata bahasa Arab.</p></div><div class="heading-mascot" id="listen-mascot"></div></div>
+      <div class="listening-layout">
+        <article class="panel listening-card">
+          <div class="listening-top"><span class="pill-label">🎧 LATIHAN MENYIMAK</span><label class="speed-control">Kecepatan <select id="speech-speed"><option value="0.75">Lambat</option><option value="1" selected>Normal</option></select></label></div>
+          <div class="sound-visual" id="sound-visual"><span>♫</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h2>Perhatikan bunyi yang kamu dengar!</h2><p class="muted">Tekan tombol putar, dengarkan dengan saksama, lalu pilih arti yang tepat.</p>
+          <button class="btn btn-primary listen-play" id="listen-play">▶ Dengarkan audio</button>
+          <div class="listen-status" id="listen-status" aria-live="polite">Siap untuk latihan?</div><p class="speech-note">Jika suara Arab tidak tersedia, coba Chrome terbaru dan periksa dukungan suara Arab pada perangkat.</p>
+          <div class="answer-options" id="listen-options"></div>
+          <div class="listen-footer"><span id="listen-score">Jawaban benar: 0</span><button class="btn btn-outline" id="listen-next" disabled>Soal berikutnya →</button></div>
+        </article>
+        <aside class="panel listen-side"><div class="side-mascot" id="listen-side-mascot"></div><h3>Tips menyimak</h3><ul><li>Dengarkan sampai selesai.</li><li>Perhatikan bunyi huruf dan harakat.</li><li>Jangan terburu-buru memilih jawaban.</li></ul><div class="tip-bubble">أَحْسَنْتَ!<small>Kamu pasti bisa!</small></div></aside>
+      </div>
+    </section>
+
+    <!-- KALAM -->
+    <section class="page" id="page-kalam" aria-labelledby="kalam-title">
+      <div class="page-heading"><div><span class="section-kicker">LISTEN • SPEAK • IMPROVE</span><h1>Berani <span>berbicara?</span></h1><p>Latih pelafalan bahasa Arab, rekam suaramu, lalu dengarkan kembali.</p></div><div class="heading-mascot" id="speak-mascot"></div></div>
+      <div class="speaking-layout">
+        <article class="panel speaking-card">
+          <div class="panel-heading"><div><span class="section-kicker">PRAKTIK BERBICARA</span><h2>Ucapkan kalimat berikut</h2></div><span class="pill-label">🎙️ KALAM</span></div>
+          <div class="prompt-select-row"><label for="speaking-prompt">Pilih latihan</label><select id="speaking-prompt"></select></div>
+          <div class="arabic-prompt" id="arabic-prompt" lang="ar" dir="rtl">أُحِبُّ تَعَلُّمَ اللُّغَةِ الْعَرَبِيَّةِ.</div>
+          <p class="prompt-meaning" id="prompt-meaning">Saya suka belajar bahasa Arab.</p>
+          <button class="btn btn-soft" id="speak-example">🔊 Dengarkan contoh</button>
+          <div class="record-zone" id="record-zone"><div class="record-pulse" id="record-pulse"><span>🎙️</span></div><div class="record-status" id="record-status">Mikrofon siap digunakan</div><div class="waveform" id="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="record-controls"><button class="btn btn-primary" id="record-start">● Rekam</button><button class="btn btn-danger" id="record-stop" disabled>■ Berhenti</button><button class="btn btn-soft" id="record-play" disabled>▶ Putar ulang</button><button class="btn btn-outline" id="record-reset" disabled>↻ Ulangi</button></div>
+          <div class="record-result" id="record-result" aria-live="polite"></div><p class="speech-note">Rekam contohmu, putar ulang, lalu bandingkan dengan audio contoh. Gunakan headset agar lebih jelas.</p>
+          <div class="recognition-row"><button class="text-button" id="check-pronunciation">Coba cek pelafalan otomatis ↗</button><small id="recognition-note">Opsional — bergantung dukungan browser.</small></div>
+          <audio id="recorded-audio" controls hidden></audio>
+        </article>
+        <aside class="panel speaking-tips"><div class="side-mascot" id="speak-side-mascot"></div><h3>3 langkah latihan</h3><ol><li>Dengarkan contoh kalimat.</li><li>Rekam suaramu dengan jelas.</li><li>Putar ulang dan perbaiki pelafalan.</li></ol><div class="privacy-note">🔒 Rekaman diproses di perangkatmu dan tidak diunggah ke server.</div></aside>
+      </div>
+      <div class="section-heading"><div><span class="section-kicker">PANDUAN PELAFALAN</span><h2>Kenali makhraj huruf</h2><p class="muted">Perhatikan tempat keluarnya huruf-huruf yang sering terasa sulit.</p></div></div>
+      <div class="makhraj-grid" id="makhraj-grid"></div>
+    </section>
+
+    <!-- EVALUASI -->
+    <section class="page" id="page-evaluasi" aria-labelledby="evaluasi-title">
+      <div class="page-heading"><div><span class="section-kicker">SHOW WHAT YOU HAVE LEARNED</span><h1>Tantangan <span>akhir</span></h1><p>Selesaikan tiga level tantangan. Raih nilai minimal 70 untuk membuka level berikutnya.</p></div><div class="heading-mascot" id="test-mascot"></div></div>
+      <div class="unlock-notice" id="unlock-notice"></div>
+      <div class="level-grid" id="level-grid"></div>
+      <div class="quiz-panel panel" id="quiz-panel" hidden>
+        <div class="quiz-top"><div><span class="section-kicker" id="quiz-level-label">LEVEL MUDAH</span><h2 id="quiz-title">Siap menjawab?</h2></div><div class="quiz-counter" id="quiz-counter">1 / 5</div></div>
+        <div class="quiz-progress"><span id="quiz-progress-fill"></span></div>
+        <div class="timer-wrap" id="timer-wrap" hidden><span>⏱️ Waktu tersisa</span><b id="quiz-timer">20</b></div>
+        <div id="quiz-stage"></div>
+        <div class="quiz-actions"><button class="btn btn-outline" id="quiz-exit">Keluar</button><button class="btn btn-primary" id="quiz-submit" disabled>Periksa jawaban →</button></div>
+      </div>
+      <div class="result-panel panel" id="result-panel" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-brand"><span class="brand-mark">ك</span><b>KALAMUNA</b></div><p>Belajar bahasa Arab dengan hati gembira. <span>صَدِيقُكَ فِي التَّعَلُّمِ ♡</span></p><small>Media pembelajaran Maharah Kalam dan Istima' • Kelas XII</small></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-icon">✨</span><span id="toast-message"></span></div>
+  <div class="reaction-layer" id="reaction-layer" aria-live="polite"><div class="reaction-card" id="reaction-card"><div class="reaction-character" id="reaction-character"></div><div><b id="reaction-title">Hebat!</b><p id="reaction-text"></p></div><button id="reaction-close" aria-label="Tutup">×</button></div></div>
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <script src="data/mufradat.js"></script>
+  <script src="data/soal.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
